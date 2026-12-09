@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<title>WORLD DOMINATION</title>
+<style>
+:root{--bg:#0b1220;--panel:#131f31;--panel2:#1b2b40;--line:#2c4059;--gold:#e7b85c;--text:#edf3fa;--muted:#9aabc0;--green:#57c58a;--red:#ed7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#233a56 0,#0b1220 50%);color:var(--text);font-family:Tahoma,Arial,sans-serif}
+header{padding:16px 14px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#0d1726f2;backdrop-filter:blur(10px);z-index:3}
+h1{font-size:21px;margin:0;color:var(--gold);letter-spacing:.5px}header small{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:8px;text-align:center}.stat b{display:block;font-size:17px}.stat span{font-size:11px;color:var(--muted)}
+main{padding:12px;max-width:760px;margin:auto}.panel{background:linear-gradient(145deg,#17263a,#111c2c);border:1px solid var(--line);border-radius:15px;padding:13px;margin-bottom:12px;box-shadow:0 8px 24px #0003}
+h2{font-size:16px;margin:0 0 10px;color:var(--gold)}p{color:var(--muted);font-size:13px;line-height:1.8;margin:6px 0}
+.map{height:220px;border-radius:12px;background:linear-gradient(180deg,#173b55,#10283c);position:relative;overflow:hidden;border:1px solid #31516b}
+.map:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff0b 1px,transparent 1px),linear-gradient(90deg,#ffffff0b 1px,transparent 1px);background-size:30px 30px}
+.land{position:absolute;background:#66836c;border:2px solid #9db18a;opacity:.9;filter:drop-shadow(0 3px 2px #0005)}
+.l1{width:30%;height:39%;left:10%;top:20%;border-radius:45% 35% 50% 30%;transform:rotate(15deg)}
+.l2{width:17%;height:47%;left:31%;top:40%;border-radius:45% 50% 35% 50%;transform:rotate(-12deg)}
+.l3{width:34%;height:32%;left:48%;top:18%;border-radius:48% 35% 42% 32%;transform:rotate(-8deg)}
+.l4{width:19%;height:23%;left:68%;top:57%;border-radius:50% 40% 55% 40%}
+.pin{position:absolute;border:1px solid #fff;background:#e7b85c;color:#17202b;border-radius:20px;padding:5px 8px;font-size:11px;font-weight:bold;box-shadow:0 2px 9px #0008}
+.pin:active{transform:scale(.96)}.p1{left:18%;top:33%}.p2{left:54%;top:33%}.p3{left:70%;top:66%}.p4{left:37%;top:68%}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.country{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:right;color:var(--text)}
+.country strong{display:block;margin-bottom:4px}.country small{color:var(--muted)}
+button{font:inherit;cursor:pointer;border:1px solid #45617e;background:#20354d;color:var(--text);padding:10px 12px;border-radius:10px}
+button.primary{background:#a8792d;border-color:#d6a64d;color:#101827;font-weight:bold}
+button:disabled{opacity:.4}.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.log{max-height:150px;overflow:auto;background:#0c1624;border-radius:9px;padding:9px;font-size:12px;line-height:1.9;color:#c5d2df}
+footer{text-align:center;color:#71849a;font-size:11px;padding:8px 0 24px}
+@media(min-width:600px){.map{height:290px}.stats{grid-template-columns:repeat(6,1fr)}}
+</style>
+</head>
+<body>
+<header><h1>WORLD DOMINATION</h1><small>بازی استراتژیک مدیریت جهان</small>
+<div class="stats">
+<div class="stat"><b id="money">1200</b><span>خزانه</span></div>
+<div class="stat"><b id="army">500</b><span>نیروی نظامی</span></div>
+<div class="stat"><b id="turn">1</b><span>دور بازی</span></div>
+</div></header>
+<main>
+<section class="panel"><h2>نقشه جهان</h2><div class="map" aria-label="نقشه نمادین جهان"><i class="land l1"></i><i class="land l2"></i><i class="land l3"></i><i class="land l4"></i>
+<button class="pin p1" onclick="selectCountry('اتحاد شمالی')">اتحاد شمالی</button><button class="pin p2" onclick="selectCountry('جمهوری آفتاب')">جمهوری آفتاب</button><button class="pin p3" onclick="selectCountry('جزایر جنوبی')">جزایر جنوبی</button><button class="pin p4" onclick="selectCountry('اتحاد غرب')">اتحاد غرب</button></div><p>برای مشاهده وضعیت هر کشور، نام آن را روی نقشه یا فهرست زیر انتخاب کن.</p></section>
+<section class="panel"><h2>کشورها</h2><div class="grid">
+<button class="country" onclick="selectCountry('اتحاد شمالی')"><strong>اتحاد شمالی</strong><small>قدرت: 72 | رابطه: خنثی</small></button>
+<button class="country" onclick="selectCountry('جمهوری آفتاب')"><strong>جمهوری آفتاب</strong><small>قدرت: 64 | رابطه: رقیب</small></button>
+<button class="country" onclick="selectCountry('جزایر جنوبی')"><strong>جزایر جنوبی</strong><small>قدرت: 38 | رابطه: دوستانه</small></button>
+<button class="country" onclick="selectCountry('اتحاد غرب')"><strong>اتحاد غرب</strong><small>قدرت: 55 | رابطه: خنثی</small></button>
+</div></section>
+<section class="panel"><h2>مدیریت کشور</h2><p id="selected">کشور انتخاب‌شده: کشور خودت</p><div class="actions">
+<button onclick="buyArmy()">استخدام نیرو (+100)</button><button onclick="buildIndustry()">ساخت صنعت (+250)</button>
+<button onclick="sendAid()">ارسال کمک مالی (100)</button><button onclick="diplomacy()">پیشنهاد اتحاد</button>
+<button class="primary" onclick="nextTurn()">پایان دور و دریافت درآمد</button><button onclick="threat()">ارسال پیام هشدار</button>
+</div></section>
+<section class="panel"><h2>پیام‌ها و رویدادها</h2><div class="log" id="log">بازی آغاز شد. کشور خودت را مدیریت کن و روابط دیپلماتیک بساز.</div></section>
+<footer>نسخه آزمایشی موبایل • WORLD DOMINATION</footer>
+</main>
+<script>
+let money=1200,army=500,turn=1,industry=1,selected='کشور خودت';
+const $=id=>document.getElementById(id);
+function update(){$('money').textContent=money.toLocaleString('fa-IR');$('army').textContent=army.toLocaleString('fa-IR');$('turn').textContent=turn.toLocaleString('fa-IR')}
+function msg(t){$('log').innerHTML='• '+t+'<br>'+ $('log').innerHTML}
+function selectCountry(n){selected=n;$('selected').textContent='کشور انتخاب‌شده: '+n;msg('گزارش اطلاعات '+n+' دریافت شد.')}
+function buyArmy(){if(money<200)return msg('خزانه برای استخدام نیرو کافی نیست.');money-=200;army+=100;update();msg('۱۰۰ نیروی جدید به ارتش پیوستند.')}
+function buildIndustry(){if(money<250)return msg('بودجه کافی نیست.');money-=250;industry++;update();msg('یک واحد صنعتی ساخته شد؛ درآمد هر دور افزایش یافت.')}
+function sendAid(){if(money<100)return msg('بودجه کافی نیست.');money-=100;update();msg('کمک مالی برای '+selected+' ارسال شد؛ رابطه بهتر شد.')}
+function diplomacy(){msg('پیام دیپلماتیک برای '+selected+' ارسال شد: «آیا مایل به پیوستن به اتحاد هستید؟»')}
+function threat(){msg('پیام هشدار برای '+selected+' ارسال شد: «از اقدامات خصمانه خودداری کنید.»')}
+function nextTurn(){turn++;let income=150+industry*50;money+=income;update();msg('دور '+turn+' آغاز شد؛ درآمد خزانه: '+income+' واحد.')}
+update();
+</script>
+</body></html>
